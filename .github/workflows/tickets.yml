@@ -1,0 +1,36 @@
+# Version corrigee de .github/a-corriger.yml.txt (TP jour 4, partie 6)
+name: Tickets (version corrigee)
+
+on:
+  pull_request:            # et non pull_request_target : le code d'une PR ne tourne jamais avec les secrets
+    branches: [ main ]
+  issues:
+    types: [opened]
+
+permissions:
+  contents: read           # moindre privilege (au lieu de write-all)
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      # Action officielle epinglee par empreinte de commit, sans checkout force du code de la PR
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+
+      - name: Afficher le titre du ticket
+        if: github.event_name == 'issues'
+        env:
+          TITRE: ${{ github.event.issue.title }}   # valeur passee par variable : plus d'injection de script
+        run: |
+          echo "Nouveau ticket : $TITRE"
+
+      # L'action inconnue un-auteur-inconnu/action-deploy@main est supprimee.
+
+      - name: Deployer
+        # deploiement seulement depuis main (jamais depuis une PR), a proteger par un environnement GitHub
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}  # secret chiffre dans Settings > Secrets, plus dans le YAML
+        run: ./deploy.sh
