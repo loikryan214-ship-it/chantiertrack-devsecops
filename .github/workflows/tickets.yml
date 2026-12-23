@@ -23,7 +23,8 @@ jobs:
         if: github.event_name == 'issues'
         env:
           TITRE: ${{ github.event.issue.title }}   # valeur passee par variable : plus d'injection de script
-        run: echo "Nouveau ticket : $TITRE"
+        run: |
+          echo "Nouveau ticket : $TITRE"
 
       # L'action inconnue un-auteur-inconnu/action-deploy@main est supprimee.
 
