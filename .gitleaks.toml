@@ -1,0 +1,11 @@
+# Configuration Gitleaks du projet
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Fichiers pedagogiques volontairement vulnerables (exercices du TP)"
+paths = [
+  '''\.github/a-corriger\.yml\.txt''',
+  '''infra/main\.tf''',
+  '''tests/conftest\.py''',
+]

@@ -1,0 +1,29 @@
+# Workflow VOLONTAIREMENT DANGEREUX - a analyser et corriger (TP jour 4, partie 6)
+# Ne pas activer tel quel : renommez-le ou corrigez-le avant de pousser.
+name: CI a corriger
+
+on:
+  pull_request_target:
+  issues:
+    types: [opened]
+
+permissions: write-all
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+
+      - name: Afficher le titre du ticket
+        run: echo "Nouveau ticket : ${{ github.event.issue.title }}"
+
+      - name: Outil de deploiement
+        uses: un-auteur-inconnu/action-deploy@main
+
+      - name: Deployer
+        env:
+          DEPLOY_TOKEN: dpl_8f3k2LmQ9xZ7wR4tY6uI1oP0aS5dF3gH
+        run: ./deploy.sh

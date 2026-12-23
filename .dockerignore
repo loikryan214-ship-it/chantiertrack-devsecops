@@ -1,0 +1,7 @@
+.git
+.env
+.venv-app
+.venv-outils
+*.db
+sbom.json
+.venv
